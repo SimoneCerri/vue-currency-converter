@@ -1,37 +1,52 @@
-# !QUEST! #
+# Currency converter
 
+Converts between 30 currencies in both directions and charts the exchange rate of the last 30 days. Vue 3, no API key needed.
+
+![Converting an amount and changing the currencies](docs/preview.webp)
+
+## What it does
+
+- Type in either field and the other one updates.
+- The currency chosen on one side is disabled on the other, so you never convert a currency to itself.
+- A line chart shows the last 30 days for the chosen pair and reloads when you change it.
+- Amounts and dates are formatted with the browser's `Intl` API.
+
+## How it works
+
+Rates come from [Frankfurter](https://frankfurter.dev), a free API for reference exchange rates.
+
+The app asks for a new rate only when the currencies change. While you type, it uses the rate it already has, so the result is immediate and the API gets no extra requests.
+
+`InputSelect` is one component used for both sides. It receives its data as props and sends events back, so the state stays in `App.vue`.
+
+## Stack
+
+Vue 3, Vite 5, Axios, ApexCharts, Bootstrap 5.
+
+## Run it locally
+
+You need Node.js 18 or 20+.
+
+```bash
+git clone https://github.com/SimoneCerri/vue-currency-converter.git
+cd vue-currency-converter
+npm ci
+npm run dev
 ```
-Stiamo organizzando dei viaggi all’estero e ci farebbe tanto comodo un convertitore di valute molto veloce da usare all’occorrenza.
 
-In una versione di base, abbiamo due input numerici e due select. L’utente può scrivere in entrambi gli input e convertire nelle valute impostate nelle select.
-Le valute presenti come options nelle select sono prese dall’API Frankfurter, gratuita e utilizzabile senza API key. Ogni cambiamento in uno degli input chiama l’endpoint relativo alla conversione tra valute.
+## Where things are
 
-Per una versione più avanzata possiamo:
+| Path | Content |
+| --- | --- |
+| `src/App.vue` | State, API requests and conversion |
+| `src/components/InputSelect.vue` | Amount and currency field |
+| `src/components/Chart.vue` | Rate chart |
 
-- disabilitare currency nella select in relazione all’altra selezionata (evitare conversione su due currency uguali)
-- aggiungere un’intestazione sfruttando la classe Intl di JS per la formattazione delle currency
+## Still to do
 
-Se neanche la versione avanzata ci basta, possiamo aggiungere un grafico con Apex Charts (o chart.js o vue-chart-js), da customizzare a piacere.
-```
+- Load the chart with one date-range request. It now makes one request per day, so it takes a few seconds.
+- Show a message when the API does not answer.
 
-⭐ **<span style="color: yellow"> Milestone 1 </span>**
-- Creare un componente che contenga un campo di input una select.
-Questo componente servirà sia per il primo input che per il secondo ricevendo tramite props la lista delle valute.
+---
 
-⭐ **<span style="color: yellow"> Milestone 2 </span>**
-- Effettuare all’avvio dell’applicazione una chiamata all’API (con axios) per popolare le due select con la lista delle valute. La prima select avrà come valore selezionato di default "Euro" e la seconda "United State Dollar".
-
-⭐ **<span style="color: yellow"> Milestone 3 </span>**
-- Ogni volta che l’utente scrive qualcosa in uno dei due input bisognerà fare in modo che venga effettuata una chiamata all’API per ottenere il valore convertito nella valuta selezionata.
-
-⭐ **<span style="color: yellow"> Milestone 4 </span>**
-- Al cambio di un valore selezionato in una delle due select bisognerà effettuare una nuova chiamata all'API per ottenere il nuovo valore convertito nella valuta corretta.
-
-⭕ **<span style="color: red"> Bonus 1 </span>**
-- Disabilitare la currency nella select in relazione all’altra selezionata (evitare conversione su due currency uguali).
-
-⭕ **<span style="color: red"> Bonus 2 </span>**
-- Aggiungere un componente che contenga il grafico (potete utilizzare la libreria Apex Charts) del rapporto dei valori delle due valute selezionate nelle due select.
-
-⭕ **<span style="color: red"> Bonus 3 </span>**
-- Utilizzare axios con **async**/**await** al posto della sintassi **then**/**catch**.
+Built by [Simone Cerri](https://github.com/SimoneCerri), full stack developer. See this project on [my portfolio](https://personal-portfolio-nine-phi-49.vercel.app/projects/vue-currency-converter).
