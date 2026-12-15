@@ -26,13 +26,13 @@ export default {
   },
   methods: {
     async fetchCurrencies() {
-      const response = await axios.get('https://api.frankfurter.app/latest');
+      const response = await axios.get('https://api.frankfurter.dev/v1/latest');
       console.log(response.data.rates, this.currencies);
       this.currencies = Object.keys(response.data.rates);
       this.currencies.push('EUR');
     },
     async updateExchangeRate() {
-      const response = await axios.get(`https://api.frankfurter.app/latest?base=${this.currency1}&symbols=${this.currency2}`);
+      const response = await axios.get(`https://api.frankfurter.dev/v1/latest?base=${this.currency1}&symbols=${this.currency2}`);
       console.log(response.data.rates[this.currency2]);
       this.exchangeRate = response.data.rates[this.currency2];
       this.convertAmount1();
@@ -83,7 +83,7 @@ export default {
 
         dates.push(formattedDate);
 
-        const response = await axios.get(`https://api.frankfurter.app/${dateString}?base=${this.currency1}&symbols=${this.currency2}`);
+        const response = await axios.get(`https://api.frankfurter.dev/v1/${dateString}?base=${this.currency1}&symbols=${this.currency2}`);
         exchangeRates.push(response.data.rates[this.currency2]);
       }
 

@@ -5,4 +5,4 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.min.js';
 import VueApexCharts from "vue3-apexcharts";
 
-createApp(App).mount('#app').use(VueApexCharts)
+createApp(App).use(VueApexCharts).mount('#app')
